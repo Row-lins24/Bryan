@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bryan Omondi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:       #1A3528;
+  --green-mid:   #2A5040;
+  --green-light: #3A6B54;
+  --green-faint: #EEF3F0;
+  --cream:       #E8D4A8;
+  --cream-light: #F4EBCF;
+  --cream-dark:  #C9B07E;
+  --white:       #FAFAF7;
+  --off-white:   #F2EDE3;
+  --text:        #1A1A14;
+  --muted:       #6B6B5A;
+  --T: cubic-bezier(.4,0,.2,1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--green-light); border-radius:4px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  height: 72px;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 60px;
+  background: rgba(250,250,247,0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(26,53,40,0.08);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 32px rgba(26,53,40,0.1); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight:700;
+  color: var(--green);
+  letter-spacing: 0.02em;
+  text-decoration:none;
+}
+.nav-logo span { color: var(--cream-dark); }
+.nav-links { display:flex; align-items:center; gap:36px; }
+.nav-links a {
+  text-decoration:none; font-size:13px; font-weight:500;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
+  position:relative; transition:color .2s;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:100%;
+  height:1px; background:var(--green); transition:right .3s var(--T);
+}
+.nav-links a:hover { color:var(--green); }
+.nav-links a:hover::after { right:0; }
+.nav-cta {
+  padding: 10px 24px; background:var(--green); color:var(--cream-light);
+  border:none; border-radius:2px; font-family:'Outfit',sans-serif;
+  font-size:12px; font-weight:600; letter-spacing:0.14em;
+  text-transform:uppercase; cursor:pointer; text-decoration:none;
+  transition: all .25s;
+}
+.nav-cta:hover { background:var(--green-mid); transform:translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--green);
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 72px;
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(58,107,84,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,176,126,0.08) 0%, transparent 50%);
+  pointer-events:none;
+}
+/* Subtle grain */
+.hero::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; opacity:0.4;
+}
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 80px 60px 80px 80px; position:relative; z-index:1;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  background: rgba(232,212,168,0.12); border:1px solid rgba(232,212,168,0.25);
+  padding: 7px 16px; border-radius:20px; width:fit-content; margin-bottom:36px;
+}
+.hero-tag-dot { width:6px; height:6px; border-radius:50%; background:var(--cream); animation:pulse 2.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(0.8)} }
+.hero-tag span { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--cream-light); }
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px,6vw,84px);
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--white);
+  margin-bottom: 8px;
+  animation: heroSlide .8s var(--T) both;
+}
+.hero-name em {
+  display:block; font-style:italic; font-weight:400;
+  color: var(--cream); font-size: 0.7em;
+}
+@keyframes heroSlide { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+.hero-title {
+  font-size:13px; font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+  color:rgba(232,212,168,0.5); margin-bottom:32px;
+  animation: heroSlide .8s .1s var(--T) both;
+}
+.hero-desc {
+  font-size:16px; line-height:1.8; color:rgba(250,250,247,0.6);
+  max-width:400px; margin-bottom:48px;
+  animation: heroSlide .8s .2s var(--T) both;
+}
+.hero-btns {
+  display:flex; gap:16px; flex-wrap:wrap;
+  animation: heroSlide .8s .3s var(--T) both;
+}
+.btn-main {
+  padding:15px 32px; background:var(--cream); color:var(--green);
+  border:none; border-radius:2px; font-family:'Outfit',sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  cursor:pointer; transition:all .25s; text-decoration:none; display:inline-block;
+}
+.btn-main:hover { background:var(--cream-light); transform:translateY(-2px); box-shadow:0 12px 32px rgba(0,0,0,0.25); }
+.btn-outline {
+  padding:15px 32px; background:transparent; color:var(--cream-light);
+  border:1px solid rgba(232,212,168,0.35); border-radius:2px;
+  font-family:'Outfit',sans-serif; font-size:12px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; cursor:pointer; transition:all .25s; text-decoration:none; display:inline-block;
+}
+.btn-outline:hover { border-color:rgba(232,212,168,.8); transform:translateY(-2px); }
+.hero-stats {
+  display:flex; gap:40px; margin-top:60px; padding-top:40px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  animation: heroSlide .8s .4s var(--T) both;
+}
+.hero-stat-num {
+  font-family:'Playfair Display',serif; font-size:36px; font-weight:700;
+  color:var(--cream);
+}
+.hero-stat-lbl {
+  font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(232,212,168,0.45); margin-top:4px;
+}
+.hero-right {
+  position:relative; overflow:hidden;
+  background:var(--green-mid);
+  display:flex; align-items:flex-end;
+}
+.hero-photo-wrap {
+  position:relative; width:100%; height:100%; display:flex; align-items:flex-end;
+}
+.hero-photo-bg {
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-light) 100%);
+}
+/* Decorative shapes */
+.hero-shape-1 {
+  position:absolute; top:15%; right:10%; width:220px; height:220px;
+  border-radius:50%; background:rgba(232,212,168,0.06);
+  border:1px solid rgba(232,212,168,0.1);
+}
+.hero-shape-2 {
+  position:absolute; bottom:25%; left:8%; width:140px; height:140px;
+  border-radius:50%; background:rgba(26,53,40,0.4);
+}
+.hero-photo {
+  position:relative; z-index:1; width:100%; height:100%; min-height:calc(100vh - 72px);
+  object-fit:cover; object-position:top center;
+  filter: grayscale(15%);
+}
+.hero-photo-overlay {
+  position:absolute; bottom:0; left:0; right:0; height:40%;
+  background: linear-gradient(to top, var(--green) 0%, transparent 100%);
+  z-index:2;
+}
+.hero-name-tag {
+  position:absolute; bottom:40px; left:40px; z-index:3;
+  background:rgba(232,212,168,0.15); backdrop-filter:blur(12px);
+  border:1px solid rgba(232,212,168,0.2); padding:16px 22px; border-radius:3px;
+}
+.hero-name-tag-name { font-size:14px; font-weight:600; color:var(--cream-light); }
+.hero-name-tag-role { font-size:11px; color:rgba(232,212,168,0.6); margin-top:3px; letter-spacing:.08em; }
+
+/* ── MARQUEE ── */
+.marquee {
+  background:var(--cream); padding:14px 0; overflow:hidden;
+}
+.marquee-track {
+  display:flex; animation:marquee 20s linear infinite; width:max-content;
+}
+.marquee-track span {
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--green); padding:0 28px; white-space:nowrap;
+}
+.marquee-track span.dot { color:var(--cream-dark); font-size:8px; }
+@keyframes marquee { to { transform:translateX(-50%); } }
+
+/* ── SECTIONS BASE ── */
+.sec { padding:100px 80px; }
+.sec-label {
+  font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--green-light); margin-bottom:12px; font-weight:600;
+}
+.sec-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,52px); font-weight:600;
+  line-height:1.1; color:var(--green);
+}
+.sec-title em { font-style:italic; color:var(--green-light); }
+
+/* ── ABOUT ── */
+.about { background:var(--white); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-text .sec-title { margin-bottom:24px; }
+.about-body { font-size:16px; line-height:1.85; color:var(--muted); margin-bottom:32px; }
+.about-highlights { display:flex; flex-direction:column; gap:14px; margin-bottom:40px; }
+.highlight-item {
+  display:flex; align-items:flex-start; gap:14px;
+  padding:16px 20px; background:var(--off-white);
+  border-left:3px solid var(--green); border-radius:0 3px 3px 0;
+  transition:transform .2s;
+}
+.highlight-item:hover { transform:translateX(4px); }
+.hi-icon {
+  width:36px; height:36px; background:var(--green); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  color:var(--cream);
+}
+.hi-text { font-size:14px; color:var(--text); line-height:1.6; }
+.hi-text strong { display:block; font-weight:600; color:var(--green); margin-bottom:2px; font-size:13px; letter-spacing:.04em; }
+.about-img-wrap { position:relative; }
+.about-img-frame {
+  position:relative; border-radius:4px; overflow:hidden; aspect-ratio:3/4;
+  background:var(--green);
+}
+.about-img-frame::before {
+  content:'';
+  position:absolute; top:-16px; left:-16px; right:16px; bottom:16px;
+  border:2px solid var(--cream-dark); border-radius:4px; z-index:-1;
+}
+.about-img-placeholder {
+  width:100%; height:100%;
+  background:linear-gradient(160deg, var(--green-mid) 0%, var(--green) 60%, var(--green-light) 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; padding:40px;
+}
+.aip-initials {
+  font-family:'Playfair Display',serif;
+  font-size:80px; font-weight:700; color:var(--cream); opacity:.3;
+  letter-spacing:-4px;
+}
+.aip-skills {
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+}
+.skill-tag {
+  padding:6px 14px; border:1px solid rgba(232,212,168,0.3);
+  border-radius:20px; font-size:11px; color:var(--cream-light);
+  letter-spacing:.08em; background:rgba(232,212,168,0.08);
+}
+.about-badge {
+  position:absolute; bottom:-20px; right:-20px;
+  background:var(--cream); border-radius:3px; padding:20px 24px;
+  box-shadow:0 12px 40px rgba(26,53,40,0.15);
+}
+.ab-num { font-family:'Playfair Display',serif; font-size:40px; font-weight:700; color:var(--green); }
+.ab-lbl { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+
+/* ── EXPERIENCE ── */
+.experience { background:var(--off-white); }
+.exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.exp-visual {
+  position:sticky; top:120px;
+  background:var(--green); border-radius:4px; padding:44px 40px;
+  overflow:hidden;
+}
+.exp-visual::before {
+  content:'';
+  position:absolute; top:-40px; right:-40px;
+  width:180px; height:180px; border-radius:50%;
+  background:rgba(232,212,168,0.08);
+}
+.exp-visual-title {
+  font-family:'Playfair Display',serif; font-size:28px; font-weight:600;
+  color:var(--white); margin-bottom:8px;
+}
+.exp-visual-sub { font-size:13px; color:rgba(232,212,168,.6); margin-bottom:36px; }
+.exp-metric {
+  padding:18px 0; border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.exp-metric:last-child { border-bottom:none; }
+.em-label { font-size:13px; color:rgba(250,250,247,.65); }
+.em-val {
+  font-family:'Playfair Display',serif; font-size:22px; font-weight:600;
+  color:var(--cream);
+}
+.exp-list { display:flex; flex-direction:column; gap:0; }
+.exp-item {
+  padding:32px 0; border-bottom:1px solid rgba(26,53,40,.08);
+  position:relative;
+}
+.exp-item:last-child { border-bottom:none; }
+.exp-item-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:6px; }
+.exp-role {
+  font-family:'Playfair Display',serif; font-size:20px; font-weight:600;
+  color:var(--green);
+}
+.exp-period {
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); white-space:nowrap; padding-top:4px;
+  background:var(--green-faint); padding:5px 12px; border-radius:2px;
+}
+.exp-company {
+  font-size:13px; font-weight:600; color:var(--green-light);
+  letter-spacing:.06em; text-transform:uppercase; margin-bottom:16px;
+}
+.exp-bullets { display:flex; flex-direction:column; gap:10px; }
+.exp-bullet {
+  display:flex; align-items:flex-start; gap:10px;
+  font-size:14px; color:var(--muted); line-height:1.65;
+}
+.bullet-dot {
+  width:6px; height:6px; background:var(--cream-dark); border-radius:50%;
+  flex-shrink:0; margin-top:8px;
+}
+
+/* ── ACHIEVEMENTS ── */
+.achievements {
+  background:var(--green);
+  padding:100px 80px;
+  position:relative; overflow:hidden;
+}
+.achievements::before {
+  content:'';
+  position:absolute; top:-120px; right:-80px;
+  width:500px; height:500px; border-radius:50%;
+  background:rgba(232,212,168,0.04);
+  border:1px solid rgba(232,212,168,0.08);
+}
+.ach-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; flex-wrap:wrap; gap:20px; }
+.ach-header .sec-label { color:rgba(232,212,168,.5); }
+.ach-header .sec-title { color:var(--white); }
+.ach-header .sec-title em { color:var(--cream); }
+.ach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.ach-card {
+  background:rgba(255,255,255,.04); padding:36px 32px;
+  border:1px solid rgba(232,212,168,.08);
+  transition:all .3s var(--T); position:relative; overflow:hidden;
+}
+.ach-card::before {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:2px; background:var(--cream);
+  transition:width .4s var(--T);
+}
+.ach-card:hover { background:rgba(255,255,255,.07); transform:translateY(-4px); }
+.ach-card:hover::before { width:100%; }
+.ach-num {
+  font-family:'Playfair Display',serif; font-size:52px; font-weight:700;
+  color:var(--cream); opacity:.8; line-height:1; margin-bottom:8px;
+}
+.ach-label { font-size:13px; color:rgba(250,250,247,.55); line-height:1.6; }
+
+/* ── SKILLS ── */
+.skills-sec { background:var(--white); padding:100px 80px; }
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.skills-cats { display:flex; flex-direction:column; gap:32px; }
+.skill-cat { }
+.skill-cat-name {
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:16px; font-weight:600;
+}
+.skill-tags { display:flex; flex-wrap:wrap; gap:10px; }
+.skill-tag-item {
+  padding:9px 18px; border:1px solid rgba(26,53,40,.15);
+  border-radius:2px; font-size:13px; color:var(--green); font-weight:500;
+  transition:all .2s; cursor:default;
+}
+.skill-tag-item:hover {
+  background:var(--green); color:var(--cream-light);
+  border-color:var(--green);
+}
+.skill-tag-item.filled { background:var(--green); color:var(--cream-light); border-color:var(--green); }
+.skills-right { }
+.edu-section { margin-bottom:48px; }
+.edu-card {
+  background:var(--off-white); border-radius:3px; padding:28px 28px 28px 32px;
+  border-left:3px solid var(--green); margin-bottom:16px;
+  transition:transform .2s;
+}
+.edu-card:hover { transform:translateX(4px); }
+.edu-degree {
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:600;
+  color:var(--green); margin-bottom:6px;
+}
+.edu-school { font-size:13px; font-weight:600; color:var(--green-light); letter-spacing:.06em; text-transform:uppercase; margin-bottom:4px; }
+.edu-meta { font-size:12px; color:var(--muted); }
+.langs { display:flex; gap:16px; flex-wrap:wrap; }
+.lang-card {
+  flex:1; min-width:140px; background:var(--off-white); padding:22px 20px;
+  border-radius:3px; text-align:center; border:1px solid rgba(26,53,40,.06);
+}
+.lang-name { font-size:16px; font-weight:600; color:var(--green); margin-bottom:6px; }
+.lang-level { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+.lang-bar { height:3px; background:rgba(26,53,40,.12); border-radius:2px; overflow:hidden; }
+.lang-fill { height:100%; background:var(--green); border-radius:2px; transition:width .8s var(--T); }
+
+/* ── QUOTE BANNER ── */
+.quote-banner {
+  background:var(--cream); padding:100px 80px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.quote-banner::before {
+  content:'\201C';
+  position:absolute; top:-20px; left:50%; transform:translateX(-50%);
+  font-family:'Playfair Display',serif; font-size:320px; font-weight:700;
+  color:rgba(26,53,40,.06); line-height:1; pointer-events:none;
+}
+.qb-label { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--green-light); margin-bottom:24px; font-weight:600; }
+.qb-text {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3.5vw,44px); font-weight:400;
+  font-style:italic; color:var(--green); line-height:1.35;
+  max-width:760px; margin:0 auto 36px;
+}
+.qb-cta {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 36px; background:var(--green); color:var(--cream-light);
+  border:none; border-radius:2px; font-family:'Outfit',sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  cursor:pointer; transition:all .25s; text-decoration:none;
+}
+.qb-cta:hover { background:var(--green-mid); transform:translateY(-2px); box-shadow:0 12px 32px rgba(26,53,40,.25); }
+
+/* ── INTERESTS ── */
+.interests { background:var(--off-white); padding:80px; }
+.interests-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.interest-card {
+  background:var(--white); border-radius:3px; padding:32px 28px;
+  border:1px solid rgba(26,53,40,.06); text-align:center;
+  transition:all .3s var(--T); position:relative; overflow:hidden;
+}
+.interest-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:0; background:var(--green); transition:height .35s var(--T);
+  z-index:0;
+}
+.interest-card:hover::after { height:3px; }
+.interest-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(26,53,40,.1); }
+.int-icon {
+  width:60px; height:60px; background:var(--green-faint);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  margin:0 auto 20px; font-size:26px; transition:background .3s;
+}
+.interest-card:hover .int-icon { background:var(--cream-light); }
+.int-name { font-size:16px; font-weight:600; color:var(--green); margin-bottom:6px; }
+.int-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* ── CONTACT / FOOTER ── */
+footer {
+  background:var(--green-deep, #111E18);
+  background: var(--green);
+}
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px; padding:72px 80px 56px;
+}
+.footer-brand { }
+.footer-brand-name {
+  font-family:'Playfair Display',serif; font-size:28px; font-weight:700;
+  color:var(--cream-light); margin-bottom:6px;
+}
+.footer-brand-name span { color:var(--cream-dark); font-style:italic; }
+.footer-brand-title { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:rgba(232,212,168,.4); margin-bottom:20px; }
+.footer-brand-desc { font-size:14px; color:rgba(250,250,247,.5); line-height:1.8; max-width:280px; }
+.footer-contact { display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.fc-item { display:flex; align-items:center; gap:10px; }
+.fc-icon {
+  width:32px; height:32px; background:rgba(232,212,168,.1);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.fc-text { font-size:13px; color:rgba(250,250,247,.55); }
+.fc-text a { color:rgba(232,212,168,.7); text-decoration:none; transition:color .2s; }
+.fc-text a:hover { color:var(--cream); }
+.footer-col h4 {
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--cream-light); margin-bottom:20px; font-weight:600;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul li a {
+  text-decoration:none; font-size:14px; color:rgba(250,250,247,.45);
+  transition:color .2s;
+}
+.footer-col ul li a:hover { color:var(--cream-light); }
+.footer-col ul li { font-size:14px; color:rgba(250,250,247,.45); }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:24px 80px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.footer-copy { font-size:12px; color:rgba(250,250,247,.3); }
+.footer-refs { display:flex; gap:20px; }
+.footer-ref { font-size:12px; color:rgba(232,212,168,.4); }
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity .7s var(--T), transform .7s var(--T);
+}
+.reveal.visible { opacity:1; transform:none; }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) {
+  .sec { padding:72px 40px; }
+  .about-grid,.exp-grid,.skills-grid { grid-template-columns:1fr; gap:48px; }
+  .exp-visual { position:static; }
+  .ach-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-top { grid-template-columns:1fr 1fr; gap:40px; padding:56px 40px 40px; }
+  .footer-bottom { padding:20px 40px; flex-direction:column; gap:12px; }
+}
+@media(max-width:768px) {
+  nav { padding:0 20px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:60px 24px; }
+  .sec { padding:56px 24px; }
+  .achievements,.quote-banner,.interests,.skills-sec { padding:60px 24px; }
+  .ach-grid { grid-template-columns:1fr; }
+  .interests-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr; gap:32px; padding:40px 24px 28px; }
+  .footer-bottom { padding:16px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="siteNav">
+  <a href="#" class="nav-logo">Bryan<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:bryanomondi27@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      <span>Open to Opportunities · Nairobi, Kenya</span>
+    </div>
+    <h1 class="hero-name">
+      Bryan<br>Omondi
+      <em>Accountant & Marketer</em>
+    </h1>
+    <div class="hero-title">BBA Accounting · Digital Marketing · Store Management</div>
+    <p class="hero-desc">
+      Dynamic professional blending financial precision with creative digital strategy.
+      Driving measurable growth through data-driven campaigns and sharp business acumen.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-main">View My Work</a>
+      <a href="mailto:bryanomondi27@gmail.com" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">40%</div>
+        <div class="hero-stat-lbl">Foot Traffic Increase</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">95%+</div>
+        <div class="hero-stat-lbl">Customer Satisfaction</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-lbl">Years Experience</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-bg"></div>
+    <div class="hero-shape-1"></div>
+    <div class="hero-shape-2"></div>
+    <!-- Using a decorative visual since we don't have the actual photo in HTML context -->
+    <div style="position:relative;z-index:1;width:100%;height:100%;min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:32px;padding:60px">
+      <div style="width:160px;height:160px;border-radius:50%;background:rgba(232,212,168,0.12);border:2px solid rgba(232,212,168,0.2);display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:var(--cream);opacity:0.7">BO</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;width:100%;max-width:280px">
+        <div style="background:rgba(232,212,168,0.08);border:1px solid rgba(232,212,168,0.15);border-radius:3px;padding:16px 20px;backdrop-filter:blur(8px)">
+          <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,212,168,.4);margin-bottom:6px">Current Role</div>
+          <div style="font-size:15px;font-weight:600;color:var(--cream-light)">Store Manager</div>
+          <div style="font-size:12px;color:rgba(232,212,168,.55);margin-top:2px">Essence Kicks Nairobi</div>
+        </div>
+        <div style="background:rgba(232,212,168,0.08);border:1px solid rgba(232,212,168,0.15);border-radius:3px;padding:16px 20px">
+          <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,212,168,.4);margin-bottom:6px">Education</div>
+          <div style="font-size:15px;font-weight:600;color:var(--cream-light)">BBA Accounting</div>
+          <div style="font-size:12px;color:rgba(232,212,168,.55);margin-top:2px">KAG East University · 2nd Class Upper</div>
+        </div>
+        <div style="background:rgba(232,212,168,0.08);border:1px solid rgba(232,212,168,0.15);border-radius:3px;padding:16px 20px">
+          <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,212,168,.4);margin-bottom:6px">Based In</div>
+          <div style="font-size:15px;font-weight:600;color:var(--cream-light)">Nairobi, Kenya 🇰🇪</div>
+          <div style="font-size:12px;color:rgba(232,212,168,.55);margin-top:2px">+254 713 660 583</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo-overlay"></div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Digital Marketing</span><span class="dot">◆</span>
+    <span>Accounting & Finance</span><span class="dot">◆</span>
+    <span>Inventory Management</span><span class="dot">◆</span>
+    <span>Strategic Planning</span><span class="dot">◆</span>
+    <span>Customer Service</span><span class="dot">◆</span>
+    <span>Social Media Advertising</span><span class="dot">◆</span>
+    <span>Sales Growth</span><span class="dot">◆</span>
+    <span>Visual Merchandising</span><span class="dot">◆</span>
+    <span>Digital Marketing</span><span class="dot">◆</span>
+    <span>Accounting & Finance</span><span class="dot">◆</span>
+    <span>Inventory Management</span><span class="dot">◆</span>
+    <span>Strategic Planning</span><span class="dot">◆</span>
+    <span>Customer Service</span><span class="dot">◆</span>
+    <span>Social Media Advertising</span><span class="dot">◆</span>
+    <span>Sales Growth</span><span class="dot">◆</span>
+    <span>Visual Merchandising</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="sec about" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="sec-label">About Me</div>
+      <h2 class="sec-title">Where Numbers Meet <em>Strategy</em></h2>
+      <p class="about-body">
+        I'm a dynamic, results-oriented professional who bridges the gap between financial precision and creative marketing. My unique background — spanning accounting, retail management, and digital advertising — lets me drive business growth from multiple angles.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="hi-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="hi-text">
+            <strong>Sales & Revenue Growth</strong>
+            Grew monthly sales 20% through bundled offers, loyalty rewards, and personalized upselling strategies.
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 12h8M12 8v8"/></svg>
+          </div>
+          <div class="hi-text">
+            <strong>Digital Advertising</strong>
+            Managed Facebook, Instagram & WhatsApp campaigns — 40% increase in foot traffic, 25% boost in online orders.
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="hi-text">
+            <strong>Financial Reporting</strong>
+            Weekly and monthly sales reports driving smart restocking and strategic marketing adjustments.
+          </div>
+        </div>
+      </div>
+      <a href="mailto:bryanomondi27@gmail.com" class="btn-main">Let's Work Together</a>
+    </div>
+
+    <div class="about-img-wrap reveal reveal-delay-2">
+      <div class="about-img-frame">
+        <div class="about-img-placeholder">
+          <div class="aip-initials">BO</div>
+          <div class="aip-skills">
+            <span class="skill-tag">Accounting</span>
+            <span class="skill-tag">Marketing</span>
+            <span class="skill-tag">Sales</span>
+            <span class="skill-tag">QuickBooks</span>
+            <span class="skill-tag">Excel</span>
+            <span class="skill-tag">AI Content</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-badge">
+        <div class="ab-num">95%+</div>
+        <div class="ab-lbl">Customer<br>Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section class="sec experience" id="experience">
+  <div style="margin-bottom:56px" class="reveal">
+    <div class="sec-label">Career Journey</div>
+    <h2 class="sec-title">Experience That <em>Delivers</em></h2>
+  </div>
+  <div class="exp-grid">
+    <!-- Visual card -->
+    <div class="exp-visual reveal">
+      <div class="exp-visual-title">Key Metrics</div>
+      <div class="exp-visual-sub">Real impact across every role</div>
+      <div class="exp-metric">
+        <span class="em-label">Revenue Increase (6 months)</span>
+        <span class="em-val">+20%</span>
+      </div>
+      <div class="exp-metric">
+        <span class="em-label">Stock Inefficiency Reduced</span>
+        <span class="em-val">−40%</span>
+      </div>
+      <div class="exp-metric">
+        <span class="em-label">Foot Traffic Growth</span>
+        <span class="em-val">+40%</span>
+      </div>
+      <div class="exp-metric">
+        <span class="em-label">Online Inquiries Increase</span>
+        <span class="em-val">+25%</span>
+      </div>
+      <div class="exp-metric">
+        <span class="em-label">Avg. Transaction Value Rise</span>
+        <span class="em-val">+15%</span>
+      </div>
+      <div class="exp-metric">
+        <span class="em-label">Customer Satisfaction</span>
+        <span class="em-val">95%+</span>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-item-header">
+          <div class="exp-role">Store Manager</div>
+          <span class="exp-period">Jan 2023 — Present</span>
+        </div>
+        <div class="exp-company">Essence Kicks · Nairobi</div>
+        <div class="exp-bullets">
+          <div class="exp-bullet"><div class="bullet-dot"></div>Achieved consistent monthly sales growth through bundled offers, loyalty rewards, and personalized upselling, driving a 20% increase in repeat purchases within six months.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Streamlined inventory tracking and restocking, reducing product shortages and excess stock by 40% with coordinated supplier management.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Managed social media accounts (Facebook, Instagram, WhatsApp Business) and designed targeted ads — 40% increase in foot traffic, 25% boost in online inquiries.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Created engaging photo and video content including new products, customer testimonials, and promotions. Maintained 95%+ customer satisfaction rate.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Generated weekly and monthly sales reports to monitor trends and optimize restocking decisions.</div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-item-header">
+          <div class="exp-role">Accounting Intern</div>
+          <span class="exp-period">2023</span>
+        </div>
+        <div class="exp-company">Kenya Power (KPLC) · Thika</div>
+        <div class="exp-bullets">
+          <div class="exp-bullet"><div class="bullet-dot"></div>Recorded financial transactions into QuickBooks and Excel with precise categorization and documentation.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Assisted in reconciling bank statements, identifying discrepancies, and maintaining financial accuracy.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Processed supplier invoices, tracked outstanding payments, and followed up on receivables to reduce overdue balances.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Supported petty cash management and maintained physical and digital filing systems for audit readiness.</div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-2">
+        <div class="exp-item-header">
+          <div class="exp-role">Product Owner</div>
+          <span class="exp-period">Jan 2020 — Dec 2020</span>
+        </div>
+        <div class="exp-company">Onagi Fries · Nairobi</div>
+        <div class="exp-bullets">
+          <div class="exp-bullet"><div class="bullet-dot"></div>Leveraged market trend analysis to shape product strategy and drive development priorities.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Managed release schedules for timely delivery of new features and updates.</div>
+          <div class="exp-bullet"><div class="bullet-dot"></div>Conducted competitive landscape research and collaborated with the design team on product aesthetics.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ── -->
+<section class="achievements">
+  <div class="ach-header">
+    <div>
+      <div class="sec-label">Proven Impact</div>
+      <h2 class="sec-title">Key <em>Achievements</em></h2>
+    </div>
+    <a href="mailto:bryanomondi27@gmail.com" class="btn-main">Discuss a Project</a>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <div class="ach-num">+15%</div>
+      <div class="ach-label">Rise in average transaction value through in-store promotions, cross-selling strategies, and loyalty offers demonstrating data-driven customer behaviour analysis.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-1">
+      <div class="ach-num">+20%</div>
+      <div class="ach-label">Increased foot traffic through creative visual merchandising, targeted social media campaigns, influencer collaborations, and WhatsApp marketing strategies.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-2">
+      <div class="ach-num">−40%</div>
+      <div class="ach-label">Reduction in inventory inefficiencies by applying entrepreneurial skills to streamline stock management, saving significant operational costs.</div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-num">+25%</div>
+      <div class="ach-label">Boost in online engagement through multi-platform digital advertising campaigns across Facebook, Instagram, and WhatsApp Business.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-1">
+      <div class="ach-num">95%+</div>
+      <div class="ach-label">Customer satisfaction rate maintained consistently through personalized service, rapid issue resolution, and loyalty-building initiatives.</div>
+    </div>
+    <div class="ach-card reveal reveal-delay-2">
+      <div class="ach-num">2nd</div>
+      <div class="ach-label">Class Upper Honours in BBA Accounting from KAG East University, Kitengela — demonstrating academic excellence alongside practical business skills.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section class="skills-sec" id="skills">
+  <div style="margin-bottom:56px" class="reveal">
+    <div class="sec-label">Capabilities</div>
+    <h2 class="sec-title">Skills & <em>Expertise</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skills-cats reveal">
+      <div class="skill-cat">
+        <div class="skill-cat-name">Marketing & Sales</div>
+        <div class="skill-tags">
+          <span class="skill-tag-item filled">Digital Marketing</span>
+          <span class="skill-tag-item filled">Social Media Advertising</span>
+          <span class="skill-tag-item">Visual Merchandising</span>
+          <span class="skill-tag-item">Influencer Marketing</span>
+          <span class="skill-tag-item">WhatsApp Business</span>
+          <span class="skill-tag-item">Content Creation</span>
+          <span class="skill-tag-item">AI Content Generation</span>
+        </div>
+      </div>
+      <div class="skill-cat" style="margin-top:28px">
+        <div class="skill-cat-name">Finance & Accounting</div>
+        <div class="skill-tags">
+          <span class="skill-tag-item filled">QuickBooks</span>
+          <span class="skill-tag-item filled">Microsoft Excel</span>
+          <span class="skill-tag-item">Bank Reconciliation</span>
+          <span class="skill-tag-item">Accounts Payable/Receivable</span>
+          <span class="skill-tag-item">Financial Reporting</span>
+          <span class="skill-tag-item">Petty Cash Management</span>
+        </div>
+      </div>
+      <div class="skill-cat" style="margin-top:28px">
+        <div class="skill-cat-name">Operations & Strategy</div>
+        <div class="skill-tags">
+          <span class="skill-tag-item filled">Inventory Management</span>
+          <span class="skill-tag-item">Customer Service</span>
+          <span class="skill-tag-item">Strategic Planning</span>
+          <span class="skill-tag-item">Market Research</span>
+          <span class="skill-tag-item">Sales Reporting</span>
+          <span class="skill-tag-item">Supplier Coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-right reveal reveal-delay-2">
+      <div class="edu-section">
+        <div class="sec-label" style="margin-bottom:20px">Education</div>
+        <div class="edu-card">
+          <div class="edu-degree">BBA Accounting</div>
+          <div class="edu-school">KAG East University, Kitengela</div>
+          <div class="edu-meta">Aug 2017 — Jun 2024 &nbsp;·&nbsp; Second Class Upper</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">GED Certificate</div>
+          <div class="edu-school">Ramba High School</div>
+          <div class="edu-meta">Jan 2013 — Nov 2016</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label" style="margin-bottom:20px">Languages</div>
+        <div class="langs">
+          <div class="lang-card">
+            <div class="lang-name">English</div>
+            <div class="lang-level">Proficient</div>
+            <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">Swahili</div>
+            <div class="lang-level">Proficient</div>
+            <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">Chinese</div>
+            <div class="lang-level">Beginner</div>
+            <div class="lang-bar"><div class="lang-fill" style="width:20%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE BANNER ── -->
+<div class="quote-banner">
+  <div class="qb-label">Philosophy</div>
+  <p class="qb-text">
+    "Proactive and adaptable, with a strong ability to learn quickly, take on new responsibilities, and contribute to an organisation's competitive advantage."
+  </p>
+  <a href="mailto:bryanomondi27@gmail.com" class="qb-cta">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    Get in Touch
+  </a>
+</div>
+
+<!-- ── INTERESTS ── -->
+<section class="interests">
+  <div style="text-align:center;margin-bottom:52px" class="reveal">
+    <div class="sec-label" style="justify-content:center;display:flex">Beyond Work</div>
+    <h2 class="sec-title" style="font-size:clamp(28px,3vw,42px)">Interests & <em>Passions</em></h2>
+  </div>
+  <div class="interests-grid">
+    <div class="interest-card reveal">
+      <div class="int-icon">⚽</div>
+      <div class="int-name">Football</div>
+      <div class="int-desc">Active player who values teamwork, strategy, and the discipline that translates directly into business performance.</div>
+    </div>
+    <div class="interest-card reveal reveal-delay-1">
+      <div class="int-icon">✈️</div>
+      <div class="int-name">Travel</div>
+      <div class="int-desc">Passionate traveller gaining cross-cultural perspectives that enrich marketing strategies and customer understanding.</div>
+    </div>
+    <div class="interest-card reveal reveal-delay-2">
+      <div class="int-icon">📚</div>
+      <div class="int-name">Reading</div>
+      <div class="int-desc">Continuous learner with a keen interest in business strategy, economics, and global market trends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER / CONTACT ── -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Bryan <span>Omondi</span></div>
+      <div class="footer-brand-title">Accountant · Digital Marketer · Store Manager</div>
+      <p class="footer-brand-desc">
+        Dynamic and results-oriented professional with hands-on experience in marketing, advertising, and accounting. Based in Nairobi, Kenya. Open to new opportunities.
+      </p>
+      <div class="footer-contact">
+        <div class="fc-item">
+          <div class="fc-icon">
+            <svg width="14" height="14" fill="none" stroke="rgba(232,212,168,.7)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.1 19.79 19.79 0 01.01 2.46 2 2 0 012 .28h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.9v2.02z"/></svg>
+          </div>
+          <div class="fc-text"><a href="tel:+254713660583">+254 713 660 583</a></div>
+        </div>
+        <div class="fc-item">
+          <div class="fc-icon">
+            <svg width="14" height="14" fill="none" stroke="rgba(232,212,168,.7)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="fc-text"><a href="mailto:bryanomondi27@gmail.com">bryanomondi27@gmail.com</a></div>
+        </div>
+        <div class="fc-item">
+          <div class="fc-icon">
+            <svg width="14" height="14" fill="none" stroke="rgba(232,212,168,.7)" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="fc-text">Nairobi, Kenya · P.O. Box 9527</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Skills</h4>
+      <ul>
+        <li>Digital Marketing</li>
+        <li>Accounting (CPA track)</li>
+        <li>Inventory Management</li>
+        <li>AI Content Generation</li>
+        <li>Sales Strategy</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>References</h4>
+      <ul>
+        <li>
+          <div style="margin-bottom:12px">
+            <div style="font-size:13px;color:rgba(250,250,247,.6);font-weight:500">Madam Rose Mburu</div>
+            <div style="font-size:11px;color:rgba(232,212,168,.35)">Registra, KAG East University</div>
+            <div style="font-size:11px;color:rgba(232,212,168,.4);margin-top:2px">0715 338 406</div>
+          </div>
+        </li>
+        <li>
+          <div style="margin-bottom:12px">
+            <div style="font-size:13px;color:rgba(250,250,247,.6);font-weight:500">Dominic Muoki</div>
+            <div style="font-size:11px;color:rgba(232,212,168,.35)">Supervisor, KPLC Thika</div>
+            <div style="font-size:11px;color:rgba(232,212,168,.4);margin-top:2px">0721 860 882</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div style="font-size:13px;color:rgba(250,250,247,.6);font-weight:500">Mrs. Asheley Akunava</div>
+            <div style="font-size:11px;color:rgba(232,212,168,.35)">GM, Essence Kicks</div>
+            <div style="font-size:11px;color:rgba(232,212,168,.4);margin-top:2px">0704 557 495</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Bryan Omondi. All rights reserved.</span>
+    <span class="footer-copy" style="color:rgba(232,212,168,.25)">Nairobi, Kenya 🇰🇪 · Open to opportunities</span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('siteNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Animate language bars on scroll
+const langFills = document.querySelectorAll('.lang-fill');
+const langObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.width || e.target.style.width;
+    }
+  });
+}, { threshold: 0.5 });
+langFills.forEach(el => langObserver.observe(el));
+</script>
+</body>
+</html>

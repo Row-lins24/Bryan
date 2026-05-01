@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bryan Ouma — Accountant & Digital Marketer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e45;
+    --grey: #8a9ab0;
+    --grey-light: #c8d0db;
+    --accent: #c9a96e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; right: -8rem; top: 50%; transform: translateY(-50%);
+    width: 55vw; height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, var(--navy-mid) 0%, var(--navy) 70%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    color: var(--navy);
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-name em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    margin-top: 1.2rem;
+    font-size: 1rem;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .hero-cta {
+    margin-top: 2.2rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+  .btn {
+    padding: 0.75rem 1.8rem;
+    border-radius: 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--cream);
+    border: 2px solid var(--navy);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .btn-ghost:hover { background: var(--navy); color: var(--cream); }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: flex-end;
+  }
+  .hero-card {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    width: min(340px, 100%);
+    box-shadow: 0 24px 64px rgba(13,27,42,0.25);
+    opacity: 0;
+    animation: fadeUp 0.7s 0.9s forwards;
+  }
+  .hero-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+  }
+  .hero-card-role {
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-box {
+    background: rgba(255,255,255,0.06);
+    border-radius: 0.8rem;
+    padding: 1rem;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--grey); margin-top: 0.2rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  #skills .section-label { color: var(--accent); }
+  #skills .section-title { color: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .skill-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--cream);
+    border-radius: 0.8rem;
+    padding: 1.2rem 1.5rem;
+    font-size: 0.88rem;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .skill-chip:hover {
+    background: rgba(201,169,110,0.15);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .skill-icon { font-size: 1.2rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream-dark); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--cream);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    border-left: 3px solid var(--accent);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .exp-card:hover {
+    transform: translateX(6px);
+    box-shadow: -4px 4px 24px rgba(13,27,42,0.08);
+  }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .exp-time {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--grey);
+    background: var(--cream-dark);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+  }
+  .exp-company {
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--grey);
+    padding-left: 1rem;
+    border-left: 1px solid var(--grey-light);
+    line-height: 1.55;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--cream); }
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .achieve-card {
+    background: var(--navy);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s;
+  }
+  .achieve-card::after {
+    content: '';
+    position: absolute; bottom: -2rem; right: -2rem;
+    width: 6rem; height: 6rem;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.12);
+  }
+  .achieve-card:hover { transform: translateY(-4px); }
+  .achieve-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .achieve-text { font-size: 0.88rem; color: var(--grey-light); line-height: 1.6; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--cream-dark); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--cream);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    border-top: 3px solid var(--navy);
+  }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .edu-year { font-size: 0.78rem; color: var(--grey); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy);
+    text-align: center;
+  }
+  #contact .section-label { color: var(--accent); }
+  #contact .section-title { color: var(--cream); }
+  .contact-sub { color: var(--grey); font-size: 0.95rem; max-width: 420px; margin: -1.5rem auto 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--cream);
+    text-decoration: none;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.7rem 1.4rem;
+    border-radius: 2rem;
+    transition: all 0.25s;
+  }
+  .contact-link:hover { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+  .lang-row { display: flex; justify-content: center; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; }
+  .lang-pill {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--grey);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+  }
+  .lang-pill span { color: var(--cream); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #080f17;
+    font-size: 0.75rem;
+    color: var(--grey);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    #hero::before { display: none; }
+    .hero-right { align-items: center; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">B. Ouma</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#achievements">Wins</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Open to Opportunities</div>
+    <h1 class="hero-name">Bryan<br><em>Ouma.</em></h1>
+    <p class="hero-sub">Accountant & Digital Marketer based in Nairobi. I make numbers make sense and brands get seen.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">See My Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-name">Bryan Ouma</div>
+      <div class="hero-card-role">Accountant · Digital Marketer</div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">↑ Foot Traffic via ads</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">20%</div>
+          <div class="stat-label">↑ Repeat purchases</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">95%+</div>
+          <div class="stat-label">Customer satisfaction</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">↓ Stock shortages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I bring</p>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-chip"><span class="skill-icon">📊</span> Financial Recordkeeping</div>
+    <div class="skill-chip"><span class="skill-icon">📱</span> Digital Marketing</div>
+    <div class="skill-chip"><span class="skill-icon">📦</span> Inventory Management</div>
+    <div class="skill-chip"><span class="skill-icon">🎯</span> Strategic Planning</div>
+    <div class="skill-chip"><span class="skill-icon">🤝</span> Customer Service</div>
+    <div class="skill-chip"><span class="skill-icon">🤖</span> AI Content Generation</div>
+    <div class="skill-chip"><span class="skill-icon">📣</span> Social Media Ads</div>
+    <div class="skill-chip"><span class="skill-icon">💰</span> QuickBooks & Excel</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Where I've been</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Store Manager</div>
+        <div class="exp-time">2023 — Present</div>
+      </div>
+      <div class="exp-company">Essence Kicks · Nairobi</div>
+      <ul class="exp-bullets">
+        <li>Grew monthly sales via bundled offers & loyalty programs — 20% more repeat buyers in 6 months.</li>
+        <li>Ran Facebook, Instagram & WhatsApp ads — 40% jump in foot traffic, 25% more online orders.</li>
+        <li>Slashed stock shortages & excess inventory by 40% through smarter tracking.</li>
+        <li>Maintained 95%+ customer satisfaction consistently.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Accounting Intern</div>
+        <div class="exp-time">Internship</div>
+      </div>
+      <div class="exp-company">KPLC · Kenya Power</div>
+      <ul class="exp-bullets">
+        <li>Recorded transactions in QuickBooks & Excel with full accuracy & categorization.</li>
+        <li>Assisted with bank reconciliations, invoice processing, and overdue receivables.</li>
+        <li>Managed petty cash, filing systems, and audit documentation.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Product Owner</div>
+        <div class="exp-time">Jan – Dec 2020</div>
+      </div>
+      <div class="exp-company">Onagi Fries · Nairobi</div>
+      <ul class="exp-bullets">
+        <li>Shaped product strategy using market trend analysis and competitive research.</li>
+        <li>Collaborated on product aesthetics & managed feature release schedules.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">Numbers don't lie</p>
+  <h2 class="section-title">Key Wins</h2>
+  <div class="achieve-grid">
+    <div class="achieve-card">
+      <div class="achieve-num">15%</div>
+      <div class="achieve-text">Rise in average transaction value through cross-selling & in-store promotions.</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">25%</div>
+      <div class="achieve-text">Boost in online engagement via influencer collabs & WhatsApp marketing.</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-num">40%</div>
+      <div class="achieve-text">Reduction in inventory errors and stock-level problems.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">BBA — Accounting</div>
+      <div class="edu-school">KAG East University · Kitengela</div>
+      <div class="edu-year">2017 – 2024 · Second Class Upper</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">GED</div>
+      <div class="edu-school">Ramba High School</div>
+      <div class="edu-year">2013 – 2016</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Mandarin Chinese</div>
+      <div class="edu-school">Currently Learning</div>
+      <div class="edu-year">Expanding for China-Africa trade opportunities</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's connect</p>
+  <h2 class="section-title">Hit Me Up</h2>
+  <p class="contact-sub">Open to accounting, marketing, or hybrid roles. Let's build something.</p>
+  <div class="contact-links">
+    <a href="mailto:bryanomondi27@gmail.com" class="contact-link">✉️ bryanomondi27@gmail.com</a>
+    <a href="tel:+254713660583" class="contact-link">📞 +254 713 660 583</a>
+    <span class="contact-link">📍 Nairobi, Kenya</span>
+  </div>
+  <div class="lang-row">
+    <div class="lang-pill"><span>English</span> — Proficient</div>
+    <div class="lang-pill"><span>Swahili</span> — Proficient</div>
+    <div class="lang-pill"><span>Chinese</span> — Beginner</div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Bryan Ouma · Nairobi, Kenya
+</footer>
+
+</body>
+</html>
